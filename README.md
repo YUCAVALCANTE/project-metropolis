@@ -1,4 +1,4 @@
-<p align="center"><a href="https://yucavalcante.com/project-metropolis/"><img src="docs/img/capa.jpg" alt="Project Metropolis: mapa de linhas rosa, azul e amarela que se cruzam em estações" width="100%"></a></p>
+<p align="center"><a href="https://yucavalcante.com/project-metropolis/"><img src="docs/img/capa.jpg" alt="Project Metropolis: avenida de São Paulo com o MASP, o Altino Arantes e o Copan" width="100%"></a></p>
 
 # Project Metropolis
 
