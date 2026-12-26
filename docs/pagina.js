@@ -33,10 +33,10 @@ const pouco = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 7 pessoas por minuto, 45 vagas por ônibus, ciclo de 60 minutos. Números fictícios.
 let intervalo = 10;
 function pontos(total, embarca, col) {
-  const passo = 1000 / col, r = passo * 0.36, lin = Math.ceil(total / col);
+  const passo = 1000 / col, alto = passo * 2.1, e = passo / 24, lin = Math.ceil(total / col);
   let s = '';
-  for (let i = 0; i < total; i++) { const x = (i % col + 0.5) * passo, y = (Math.floor(i / col) + 0.5) * passo; s += i < embarca ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#ffc52e"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 0.82).toFixed(1)}" fill="none" stroke="#ff4893" stroke-width="${(r * 0.36).toFixed(1)}"/>`; }
-  return `<svg viewBox="0 0 1000 ${(lin * passo).toFixed(1)}" aria-hidden="true">${s}</svg>`;
+  for (let i = 0; i < total; i++) s += `<path transform="translate(${((i % col) * passo).toFixed(1)} ${(Math.floor(i / col) * alto).toFixed(1)}) scale(${e.toFixed(3)})" fill="${i < embarca ? '#dd9d2c' : '#e8543a'}" d="M12 0a5 5 0 1 1 0 10a5 5 0 1 1 0-10ZM7 11H17Q20 11 20 14V29H17V46H12.8V31H11.2V46H7V29H4V14Q4 11 7 11Z"/>`;
+  return `<svg viewBox="0 0 1000 ${(lin * alto).toFixed(1)}" aria-hidden="true">${s}</svg>`;
 }
 function desenhar() {
   const novos = intervalo * 7, col = innerWidth < 700 ? 25 : 45; let fila = 0, s = '', ultimo = 0;
